@@ -26,12 +26,14 @@ public class launcherTest extends LinearOpMode {
 
     private double targetRpm;
 
+    //editable
     public static double targetWheelRpm = 0;
     public static double p = 0.001;
     public static double i = 0;
     public static double d = 0;
     public static double f = 0.00016;
     public static double maxIntegral = 1;
+    public static double ratio = 1;
 
     private TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -39,7 +41,7 @@ public class launcherTest extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         motor = hardwareMap.get(DcMotorEx.class, "motor");
 
-        motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor.setDirection(DcMotorSimple.Direction.FORWARD);
         motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
@@ -49,9 +51,9 @@ public class launcherTest extends LinearOpMode {
         while (opModeIsActive()){
             ticksPerSec = motor.getVelocity();
             motorRpm = ticksPerSec / 28.0 * 60.0;
-            wheelRpm = motorRpm / 1.4;
+            wheelRpm = motorRpm / ratio;
 
-            targetRpm = targetWheelRpm * 1.4;
+            targetRpm = targetWheelRpm * ratio;
 
             if (gamepad1.dpadDownWasPressed()) {
                 targetRpm -= 100;
