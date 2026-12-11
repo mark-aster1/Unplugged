@@ -28,10 +28,10 @@ public class launcherTest extends LinearOpMode {
 
     //editable
     public static double targetWheelRpm = 0;
-    public static double p = 0.001;
+    public static double p = 0.00275;
     public static double i = 0;
     public static double d = 0;
-    public static double f = 0.00016;
+    public static double f = 0.00017;
     public static double maxIntegral = 1;
     public static double ratio = 1;
 
